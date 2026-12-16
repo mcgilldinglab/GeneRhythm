@@ -1,28 +1,35 @@
-# GeneRhythm
+# GeneRhythm Documentation
 
-## Overview
+**GeneRhythm** is a unified, modular computational framework for analyzing temporal, spatial, and multi-omic gene expression dynamics through a joint **Time–Frequency–Cell** latent representation.
 
-![Model Overview](_static/main.png)
+![GeneRhythm Framework Overview](_static/main.png)
 
-Temporal gene expression programs underlie many genetic and cellular processes, yet most analytical approaches interrogate these dynamics primarily in the time domain, limiting sensitivity to rhythmic and frequency-specific regulation. Here, we present GeneRhythm, a deep learning framework that integrates wavelet-based time-frequency decomposition to model gene expression dynamics across biological conditions. GeneRhythm enables accurate gene clustering based on shared rhythmic patterns and identifies rhythm-differential genes whose dynamic behaviors differ between conditions despite minimal changes in mean expression, revealing coordinated oscillatory programs and phase-shifted regulation missed by differential expression and trajectory-based analyses. Beyond analytical inference, GeneRhythm translates gene expression dynamics into structured, playable musical scores, enabling direct auditory exploration of molecular dynamics, in which rhythmic patterns and temporal progression are mathematically derived from wavelet-resolved signals. By explicitly modeling rhythm and frequency and translating gene expression dynamics into structured musical representations, GeneRhythm provides a new lens for interrogating dysregulated temporal programs that underlie complex disease states.
+## Highlights of GeneRhythm (v2.6.1)
 
-## Key Capabilities
-
-1. Utilize wavelet transformation to obatin frequency information of gene expression.
-2. Acurately identify gene clusters with frequency information and deep generative model.
-3. Acurately identify gene markers with differential analysis based on frequency information.
-4. Expand the frequency information analysis to Spatial data.
-5. Expand the frequency information analysis to Multi-omics data and get frequency primed genes.
-6. Explore the bio-insight of the genes identified with frequency inforamtion.
-7. Perform rhythmic perturbation to research diseases related drug and pathway targets.
-8. Achieve rhythmic signal sonification from time-frequency features into musical parameters.
-
-## Documentation
+- **Single Unified LightGCN-VAE**: One fixed architecture (`RawInputLightGCNVAE_R11`) powers both **rhythmic gene clustering (Figures 2–3)** and **in silico knockout perturbation (Figure 6)**.
+- **Multi-Modality Trajectory Support**: Unified preprocessing for **real time-series** (`moscot` optimal-transport Viterbi paths), **pseudotime** (Monocle3 root-to-leaf 10-bin profiles), **spatial transcriptomics** (directional 10-waypoint `WIN=100` profiles), and **multi-omic scRNA + scATAC**.
+- **Complex Morlet Wavelet & Boundary Reliability**: Forward-only `cmor2.0-1.0` CWT across normalized periods `[0.5, 1.0]` (or `[0.5, 1.0]` of the shorter trajectory span in physical time) with deterministic boundary-coverage weights (`minimum_coverage = 0.5`).
+- **Context-Specific Positive-Correlation PPI LightGCN**: Fixed symmetric operator $M_w = S_w = D_w^{-1/2}(W + I)D_w^{-1/2}$ with $W_{ij} = \max(0, r_{ij})$, enabling **exact 1-hop algebraic knockout** (oracle error $< 10^{-5}$).
+- **Differential Rhythm Analysis (Figures 4–5)**: Rank-preserving permutation-calibrated detection of differentially rhythmic genes (DRGs), accessibility peaks (DRPs), and chromatin-primed genes without arbitrary expression thresholds.
+- **Benchmarking, Pairwise Concordance & Survival Validation**: Full comparator suite (`generhythm.comparators`), gene-pair module recovery curves (`generhythm.sim_curves`: AUROC, AUPRC, AUMCC), time- vs frequency-domain gene-pair concordance (`generhythm.gene_pairs`), functional enrichment (`generhythm.enrichment`: g:Profiler and Enrichr DisGeNET), and multi-cohort LOCO-CV survival validation (`generhythm.survival`).
+- **Three-Band Wavelet Sonification**: High / Mid / Low frequency-band engraving into clean MusicXML 4.0 scores (`generhythm.sonification`).
+- **Modular CLI & Dataset Adapters**: Reproducible task pipelines via `scripts/run_task.py` and dataset adapters in `datasets/`.
 
 ```{toctree}
 :maxdepth: 2
-:caption: Contents
+:caption: User Guide
 
 installation
+usage
 tutorials
+api_reference
 ```
+
+## Licensing
+
+GeneRhythm is offered under two licensing options:
+
+- **Noncommercial:** PolyForm Noncommercial License 1.0.0 (`LICENSE-NONCOMMERCIAL.txt`), under its complete, unmodified terms.
+- **Commercial:** uses outside those permissions require a separate written agreement with the copyright holders or their authorized representatives. Contact [jun.ding@mcgill.ca](mailto:jun.ding@mcgill.ca).
+
+See `LICENSE` and `COMMERCIAL-LICENSING.md` in the repository root for scope and details. Earlier licenses and third-party notices remain applicable to the material they cover. This is a source-available licensing model with a noncommercial restriction; it is not an OSI open-source license.

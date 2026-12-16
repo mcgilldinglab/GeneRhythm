@@ -1,11 +1,8 @@
-#!/usr/bin/env python
+from setuptools import find_packages, setup
 
-r"""
-Shim setup.py
-"""
-
-import setuptools
-
-
-if __name__ == "__main__":
-    setuptools.setup(name="scgenerhythm")
+setup(
+    name="generhythm",
+    version="2.6.1",
+    packages=find_packages(include=["generhythm*"]),
+    python_requires=">=3.9",
+)
